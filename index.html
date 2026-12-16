@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check an AnomaPay address and compare it with an independently confirmed copy before sending.">
+  <title>Payee Check</title>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./"><span aria-hidden="true">✓</span> Payee Check</a>
+    <a href="https://anomapay.app/" target="_blank" rel="noopener noreferrer">Open AnomaPay ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">ANOMAPAY ON BNB SMART CHAIN</p>
+      <h1>Check the recipient<br>before you pay.</h1>
+      <p>Validate an AnomaPay address, then compare it with a copy your recipient confirmed through a separate channel.</p>
+    </section>
+    <div class="workspace">
+      <section class="card" aria-labelledby="address-heading">
+        <div class="row">
+          <h2 id="address-heading">Compare addresses</h2>
+          <button id="sample" class="secondary" type="button" disabled>Try a sample</button>
+        </div>
+        <form id="check">
+          <label for="address">Address from payment instructions</label>
+          <textarea id="address" rows="3" placeholder="Paste a Pay Address" autocomplete="off" spellcheck="false" maxlength="500" required></textarea>
+          <label for="reference">Independently confirmed address <span>Optional</span></label>
+          <textarea id="reference" rows="3" placeholder="Paste the address confirmed by the recipient" autocomplete="off" spellcheck="false" maxlength="500"></textarea>
+          <div class="actions">
+            <button id="submit" class="primary" disabled>Check address</button>
+            <button id="clear" class="secondary" type="reset">Clear</button>
+          </div>
+        </form>
+        <noscript>This checker requires JavaScript to run the Anoma SDK locally.</noscript>
+      </section>
+      <aside class="right" aria-label="Result and guidance">
+        <section id="result" class="card result" aria-live="polite">
+          <p class="eyebrow">ADDRESS CHECK</p>
+          <h2 id="status">Loading address checker…</h2>
+          <p id="detail">The Anoma SDK runs in your browser.</p>
+          <div id="fingerprint-box" hidden>
+            <h3>Address fingerprint</h3>
+            <code id="fingerprint"></code>
+            <button id="copy" class="secondary" type="button">Copy fingerprint</button>
+            <p id="copy-status" role="status"></p>
+          </div>
+        </section>
+        <section class="card tips">
+          <h2>Before sending</h2>
+          <p>A valid address can still belong to the wrong recipient. Confirm it through a channel you already trust.</p>
+          <p>When you open AnomaPay, select BNB Smart Chain and review the asset and amount there.</p>
+          <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener noreferrer">What AnomaPay keeps private ↗</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>Address checks run locally. No wallet connection, storage, or transaction submission.</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
